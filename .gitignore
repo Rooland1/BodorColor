@@ -12,3 +12,6 @@ Thumbs.db
 # Logs
 *.log
 
+# Üzenetek (lokális mentések)
+uzenetek/
+

@@ -101,14 +101,16 @@ backToTop.addEventListener('click', () => {
     });
 });
 
-// ===== Contact form =====
-contactForm.addEventListener('submit', (e) => {
+// ===== Contact form - Formspree (paszti.roland11@gmail.com) =====
+const FORMSPREE_URL = 'https://formspree.io/f/mjgnrzne';
+
+contactForm.addEventListener('submit', async (e) => {
     e.preventDefault();
 
     const formData = new FormData(contactForm);
     const data = Object.fromEntries(formData);
 
-    // Simple validation
+    // Validation
     const name = data.name?.trim();
     const email = data.email?.trim();
     const message = data.message?.trim();
@@ -123,18 +125,43 @@ contactForm.addEventListener('submit', (e) => {
         return;
     }
 
-    // Simulate form submission
     const submitBtn = contactForm.querySelector('.btn-submit');
     const originalText = submitBtn.innerHTML;
     submitBtn.innerHTML = '<span>Küldés...</span> <i class="fas fa-spinner fa-spin"></i>';
     submitBtn.disabled = true;
 
-    setTimeout(() => {
-        showFormMessage('Köszönjük! Üzenetét sikeresen elküldtük. Hamarosan felvesszük Önnel a kapcsolatot!', 'success');
-        contactForm.reset();
+    try {
+        // Küldés a Formspree-n keresztül -> paszti.roland11@gmail.com
+        const formDataToSend = new FormData();
+        formDataToSend.append('name', name);
+        formDataToSend.append('email', email);
+        formDataToSend.append('phone', data.phone || '');
+        formDataToSend.append('service', data.service || '');
+        formDataToSend.append('message', message);
+        formDataToSend.append('_subject', 'Új üzenet a BodorColor weboldalról');
+        formDataToSend.append('_replyto', email);
+
+        const response = await fetch(FORMSPREE_URL, {
+            method: 'POST',
+            body: formDataToSend,
+            headers: {
+                'Accept': 'application/json'
+            }
+        });
+
+        if (response.ok) {
+            showFormMessage('Köszönjük! Üzenetét sikeresen elküldtük. Hamarosan felvesszük Önnel a kapcsolatot!', 'success');
+            contactForm.reset();
+        } else {
+            showFormMessage('Hiba történt a küldés során. Kérjük, próbálja újra később!', 'error');
+        }
+    } catch (error) {
+        console.error('Hálózati hiba:', error);
+        showFormMessage('Hiba történt a kapcsolódás során. Kérjük, próbálja újra később!', 'error');
+    } finally {
         submitBtn.innerHTML = originalText;
         submitBtn.disabled = false;
-    }, 1500);
+    }
 });
 
 function isValidEmail(email) {
@@ -236,4 +263,3 @@ galleryItems.forEach(item => {
 // ===== Console greeting =====
 console.log('%c BodorColor 🎨 ', 'background: #2563eb; color: white; font-size: 1.5rem; font-weight: bold; padding: 12px 20px; border-radius: 8px;');
 console.log('%c Professzionális festés, gipszkartonozás és lakásfelújítás.', 'font-size: 1rem; color: #64748b;');
-

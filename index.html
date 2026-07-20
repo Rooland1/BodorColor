@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BodorColor - Festés, Gipszkartonozás és Lakásfelújítás</title>
+    <meta name="description" content="BodorColor - professzionális festés, gipszkartonozás és lakásfelújítás. Minőségi munkák, megbízható kivitelezés.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <!-- Header / Navigation -->
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo">
+                    <span class="logo-icon"><i class="fas fa-paint-roller"></i></span>
+                    Bodor<span class="logo-accent">Color</span>
+                </a>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="#home" class="nav-link active">Kezdőlap</a></li>
+                    <li><a href="#services" class="nav-link">Szolgáltatások</a></li>
+                    <li><a href="#about" class="nav-link">Rólunk</a></li>
+                    <li><a href="#gallery" class="nav-link">Galéria</a></li>
+                    <li><a href="#contact" class="nav-link">Kapcsolat</a></li>
+                </ul>
+                <div class="hamburger" id="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-overlay"></div>
+        <div class="container">
+            <div class="hero-content">
+                <span class="hero-badge">Megbízható partner</span>
+                <h1 class="hero-title">Professzionális <span class="text-accent">Festés</span> és <span class="text-accent">Lakásfelújítás</span></h1>
+                <p class="hero-subtitle">Több éves tapasztalattal, precíz munkavégzéssel és minőségi anyagokkal újítjuk fel otthonát. Bízza ránk lakása szépítését!</p>
+                <div class="hero-buttons">
+                    <a href="#contact" class="btn btn-primary">Kérjen árajánlatot <i class="fas fa-arrow-right"></i></a>
+                    <a href="#services" class="btn btn-secondary">Szolgáltatásaink <i class="fas fa-chevron-down"></i></a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number" data-target="150">0</span>
+                        <span class="stat-label">Elégedett ügyfél</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" data-target="8">0</span>
+                        <span class="stat-label">Év tapasztalat</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" data-target="100">0</span>
+                        <span class="stat-label">%-os elégedettség</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Amit nyújtunk</span>
+                <h2 class="section-title">Szolgáltatásaink</h2>
+                <p class="section-desc">Professzionális megoldások otthona felújításához. Minden munkát precízen, határidőre és garanciával vállalunk.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card" data-aos="fade-up">
+                    <div class="service-icon">
+                        <i class="fas fa-paint-roller"></i>
+                    </div>
+                    <h3 class="service-title">Festés</h3>
+                    <p class="service-text">Beltéri és kültéri festés, homlokzatfestés, díszítőfestés, tapétázás. Modern technikákkal és minőségi anyagokkal dolgozunk.</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> Beltéri festés</li>
+                        <li><i class="fas fa-check"></i> Kültéri festés</li>
+                        <li><i class="fas fa-check"></i> Díszítőfestés</li>
+                        <li><i class="fas fa-check"></i> Tapétázás</li>
+                    </ul>
+                </div>
+
+                <div class="service-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="service-icon">
+                        <i class="fas fa-border-all"></i>
+                    </div>
+                    <h3 class="service-title">Gipszkartonozás</h3>
+                    <p class="service-text">Válaszfalak, álmennyezetek, előre gyártott gipszkarton elemek beépítése. Csendes, tiszta és gyors megoldások.</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> Válaszfalak</li>
+                        <li><i class="fas fa-check"></i> Álmennyezetek</li>
+                        <li><i class="fas fa-check"></i> Glettelés</li>
+                        <li><i class="fas fa-check"></i> Csiszolás</li>
+                    </ul>
+                </div>
+
+                <div class="service-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="service-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <h3 class="service-title">Lakásfelújítás</h3>
+                    <p class="service-text">Teljes körű lakásfelújítás: burkolástól a festésig. Kulcsrakész megoldások, egyéni igényekre szabva.</p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> Komplett felújítás</li>
+                        <li><i class="fas fa-check"></i> Részleges felújítás</li>
+                        <li><i class="fas fa-check"></i> Burkolás</li>
+                        <li><i class="fas fa-check"></i> Nyílászáró csere</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-image">
+                    <div class="about-image-wrapper">
+                        <div class="about-image-placeholder">
+                            <i class="fas fa-paint-roller"></i>
+                            <span>BodorColor</span>
+                        </div>
+                        <div class="experience-badge">
+                            <span class="experience-number">8+</span>
+                            <span class="experience-text">Év<br>Tapasztalat</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-content">
+                    <span class="section-badge">Rólunk</span>
+                    <h2 class="section-title">Miért válasszon minket?</h2>
+                    <p class="about-text">A BodorColor csapata szenvedéllyel és elhivatottsággal végzi munkáját. Célunk, hogy ügyfeleink otthonai ne csak szebbek, hanem komfortosabbak és energiahatékonyabbak is legyenek.</p>
+                    <div class="about-features">
+                        <div class="about-feature">
+                            <div class="feature-icon"><i class="fas fa-medal"></i></div>
+                            <div>
+                                <h4>Minőségi munka</h4>
+                                <p>Csak kiváló minőségű anyagokkal és eszközökkel dolgozunk.</p>
+                            </div>
+                        </div>
+                        <div class="about-feature">
+                            <div class="feature-icon"><i class="fas fa-clock"></i></div>
+                            <div>
+                                <h4>Pontos határidő</h4>
+                                <p>Munkáinkat mindig a megbeszélt határidőre szállítjuk.</p>
+                            </div>
+                        </div>
+                        <div class="about-feature">
+                            <div class="feature-icon"><i class="fas fa-handshake"></i></div>
+                            <div>
+                                <h4>Garancia</h4>
+                                <p>Minden elvégzett munkánkra garanciát vállalunk.</p>
+                            </div>
+                        </div>
+                        <div class="about-feature">
+                            <div class="feature-icon"><i class="fas fa-euro-sign"></i></div>
+                            <div>
+                                <h4>Kedvező árak</h4>
+                                <p>Versenyképes árakon dolgozunk, előzetes árajánlattal.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery / Portfolio Section -->
+    <section class="gallery" id="gallery">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Galéria</span>
+                <h2 class="section-title">Korábbi munkáink</h2>
+                <p class="section-desc">Tekintse meg néhány korábbi projektünket. Minden munkánkra büszkék vagyunk!</p>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <div class="gallery-placeholder" style="background: #9ca3af;">
+                        <i class="fas fa-paint-roller"></i>
+                        <span>Festés</span>
+                    </div>
+                </div>
+                <div class="gallery-item gallery-item-tall">
+                    <div class="gallery-placeholder" style="background: #9ca3af;">
+                        <i class="fas fa-border-all"></i>
+                        <span>Gipszkartonozás</span>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-placeholder" style="background: #9ca3af;">
+                        <i class="fas fa-home"></i>
+                        <span>Lakásfelújítás</span>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-placeholder" style="background: #9ca3af;">
+                        <i class="fas fa-paint-brush"></i>
+                        <span>Díszítőfestés</span>
+                    </div>
+                </div>
+                <div class="gallery-item gallery-item-wide">
+                    <div class="gallery-placeholder" style="background: #9ca3af;">
+                        <i class="fas fa-building"></i>
+                        <span>Homlokzatfestés</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Kezdje el otthona felújítását még ma!</h2>
+                <p>Kérjen ingyenes árajánlatot, és csapatunk felveszi Önnel a kapcsolatot a lehető leghamarabb.</p>
+                <a href="#contact" class="btn btn-primary btn-large">Ingyenes árajánlat kérése <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Kapcsolat</span>
+                <h2 class="section-title">Vegye fel velünk a kapcsolatot</h2>
+                <p class="section-desc">Kérdés esetén hívjon minket bizalommal, vagy írjon üzenetet!</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <div class="contact-card">
+                        <div class="contact-card-icon">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <h4>Telefon</h4>
+                        <a href="tel:+36201234567">+36 20 123 4567</a>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-card-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <h4>Email</h4>
+                        <a href="mailto:info@bodcolor.hu">info@bodorcolor.hu</a>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-card-icon">
+                            <i class="fab fa-facebook"></i>
+                        </div>
+                        <h4>Facebook</h4>
+                        <a href="https://www.facebook.com/bodor.istvan.18?locale=hu_HU" target="_blank">Bodor István</a>
+                    </div>
+                </div>
+                <form class="contact-form" id="contactForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">Név *</label>
+                            <input type="text" id="name" name="name" placeholder="Az Ön neve" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email cím *</label>
+                            <input type="email" id="email" name="email" placeholder="Az Ön email címe" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Telefonszám</label>
+                        <input type="tel" id="phone" name="phone" placeholder="+36 20 123 4567">
+                    </div>
+                    <div class="form-group">
+                        <label for="service">Szolgáltatás</label>
+                        <select id="service" name="service">
+                            <option value="">Válasszon szolgáltatást...</option>
+                            <option value="festes">Festés</option>
+                            <option value="gipszkartonozas">Gipszkartonozás</option>
+                            <option value="lakasfelujitas">Lakásfelújítás</option>
+                            <option value="egyeb">Egyéb</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Üzenet *</label>
+                        <textarea id="message" name="message" rows="5" placeholder="Írja le röviden, mire van szüksége..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-submit">
+                        <span>Üzenet küldése</span>
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="logo">
+                        <span class="logo-icon"><i class="fas fa-paint-roller"></i></span>
+                        Bodor<span class="logo-accent">Color</span>
+                    </a>
+                    <p>Professzionális festés, gipszkartonozás és lakásfelújítás. Minőségi munkák, megbízható kivitelezés.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Szolgáltatások</h4>
+                    <ul>
+                        <li><a href="#services">Festés</a></li>
+                        <li><a href="#services">Gipszkartonozás</a></li>
+                        <li><a href="#services">Lakásfelújítás</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Gyors linkek</h4>
+                    <ul>
+                        <li><a href="#home">Kezdőlap</a></li>
+                        <li><a href="#about">Rólunk</a></li>
+                        <li><a href="#gallery">Galéria</a></li>
+                        <li><a href="#contact">Kapcsolat</a></li>
+                    </ul>
+                </div>
+                <div class="footer-newsletter">
+                    <h4>Hírlevél</h4>
+                    <p>Iratkozzon fel, és értesüljön akcióinkról!</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Az Ön email címe" required>
+                        <button type="submit"><i class="fas fa-arrow-right"></i></button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 BodorColor. Minden jog fenntartva.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>
+

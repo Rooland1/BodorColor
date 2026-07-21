@@ -261,5 +261,5 @@ galleryItems.forEach(item => {
 });
 
 // ===== Console greeting =====
-console.log('%c BodorColor 🎨 ', 'background: #2563eb; color: white; font-size: 1.5rem; font-weight: bold; padding: 12px 20px; border-radius: 8px;');
+console.log('%c BodorColor 🎨 ', 'background: #C9A84C; color: white; font-size: 1.5rem; font-weight: bold; padding: 12px 20px; border-radius: 8px;');
 console.log('%c Professzionális festés, gipszkartonozás és lakásfelújítás.', 'font-size: 1rem; color: #64748b;');

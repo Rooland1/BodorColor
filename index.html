@@ -51,10 +51,6 @@
                 </div>
                 <div class="hero-stats">
                     <div class="stat-item">
-                        <span class="stat-number" data-target="150">0</span>
-                        <span class="stat-label">Elégedett ügyfél</span>
-                    </div>
-                    <div class="stat-item">
                         <span class="stat-number" data-target="8">0</span>
                         <span class="stat-label">Év tapasztalat</span>
                     </div>
@@ -186,32 +182,32 @@
                 <p class="section-desc">Tekintse meg néhány korábbi projektünket. Minden munkánkra büszkék vagyunk!</p>
             </div>
             <div class="gallery-grid">
-                <div class="gallery-item">
-                    <div class="gallery-placeholder" style="background: #9ca3af;">
+                <div class="gallery-item" data-index="0" onclick="openLightbox(0)">
+                    <div class="gallery-placeholder" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
                         <i class="fas fa-paint-roller"></i>
                         <span>Festés</span>
                     </div>
                 </div>
-                <div class="gallery-item gallery-item-tall">
-                    <div class="gallery-placeholder" style="background: #9ca3af;">
+                <div class="gallery-item gallery-item-tall" data-index="1" onclick="openLightbox(1)">
+                    <div class="gallery-placeholder" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
                         <i class="fas fa-border-all"></i>
                         <span>Gipszkartonozás</span>
                     </div>
                 </div>
-                <div class="gallery-item">
-                    <div class="gallery-placeholder" style="background: #9ca3af;">
+                <div class="gallery-item" data-index="2" onclick="openLightbox(2)">
+                    <div class="gallery-placeholder" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
                         <i class="fas fa-home"></i>
                         <span>Lakásfelújítás</span>
                     </div>
                 </div>
-                <div class="gallery-item">
-                    <div class="gallery-placeholder" style="background: #9ca3af;">
+                <div class="gallery-item" data-index="3" onclick="openLightbox(3)">
+                    <div class="gallery-placeholder" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
                         <i class="fas fa-paint-brush"></i>
                         <span>Díszítőfestés</span>
                     </div>
                 </div>
-                <div class="gallery-item gallery-item-wide">
-                    <div class="gallery-placeholder" style="background: #9ca3af;">
+                <div class="gallery-item gallery-item-wide" data-index="4" onclick="openLightbox(4)">
+                    <div class="gallery-placeholder" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
                         <i class="fas fa-building"></i>
                         <span>Homlokzatfestés</span>
                     </div>
@@ -290,7 +286,7 @@
                     </div>
                     <div class="form-group">
                         <label for="message">Üzenet *</label>
-                        <textarea id="message" name="message" rows="5" placeholder="Írja le röviden, mire van szüksége, vagy miről szeretne bővebb információt." required></textarea>
+                        <textarea id="message" name="message" rows="5" placeholder="Írja le nekünk, mire van szüksége, vagy miről szeretne bővebb információt." required></textarea>
                     </div>
                     <button type="submit" class="btn btn-primary btn-submit">
                         <span>Üzenet küldése</span>
@@ -300,6 +296,48 @@
             </div>
         </div>
     </section>
+
+    <!-- Lightbox Modal -->
+    <div class="lightbox" id="lightbox" onclick="closeLightboxOutside(event)">
+        <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+        <button class="lightbox-nav lightbox-prev" onclick="changeSlide(-1)">&#10094;</button>
+        <button class="lightbox-nav lightbox-next" onclick="changeSlide(1)">&#10095;</button>
+        <div class="lightbox-content" onclick="closeLightboxOutside(event)">
+            <div class="lightbox-image-wrapper">
+                <div class="lightbox-slide active">
+                    <div class="lightbox-placeholder" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                        <i class="fas fa-paint-roller"></i>
+                        <span>Festés</span>
+                    </div>
+                </div>
+                <div class="lightbox-slide">
+                    <div class="lightbox-placeholder" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                        <i class="fas fa-border-all"></i>
+                        <span>Gipszkartonozás</span>
+                    </div>
+                </div>
+                <div class="lightbox-slide">
+                    <div class="lightbox-placeholder" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                        <i class="fas fa-home"></i>
+                        <span>Lakásfelújítás</span>
+                    </div>
+                </div>
+                <div class="lightbox-slide">
+                    <div class="lightbox-placeholder" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                        <i class="fas fa-paint-brush"></i>
+                        <span>Díszítőfestés</span>
+                    </div>
+                </div>
+                <div class="lightbox-slide">
+                    <div class="lightbox-placeholder" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                        <i class="fas fa-building"></i>
+                        <span>Homlokzatfestés</span>
+                    </div>
+                </div>
+            </div>
+            <div class="lightbox-counter"></div>
+        </div>
+    </div>
 
     <!-- Footer -->
     <footer class="footer">
@@ -311,11 +349,7 @@
                         Bodor<span class="logo-accent">Color</span>
                     </a>
                     <p>Professzionális festés, gipszkartonozás és lakásfelújítás. Minőségi munkák, megbízható kivitelezés.</p>
-                    <div class="social-links">
-                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
-                    </div>
+
                 </div>
                 <div class="footer-links">
                     <h4>Szolgáltatások</h4>

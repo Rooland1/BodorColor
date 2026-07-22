@@ -260,6 +260,77 @@ galleryItems.forEach(item => {
     galleryObserver.observe(item);
 });
 
+// ===== Lightbox Gallery =====
+let currentSlide = 0;
+const slides = document.querySelectorAll('.lightbox-slide');
+const totalSlides = slides.length;
+const lightbox = document.getElementById('lightbox');
+const counter = document.querySelector('.lightbox-counter');
+
+function openLightbox(index) {
+    currentSlide = index;
+    showSlide(currentSlide);
+    lightbox.classList.add('show');
+    document.body.style.overflow = 'hidden';
+    updateCounter();
+}
+
+function closeLightbox() {
+    lightbox.classList.remove('show');
+    document.body.style.overflow = '';
+}
+
+function closeLightboxOutside(e) {
+    if (e.target === lightbox) {
+        closeLightbox();
+    }
+}
+
+function changeSlide(direction) {
+    currentSlide += direction;
+    if (currentSlide < 0) currentSlide = totalSlides - 1;
+    if (currentSlide >= totalSlides) currentSlide = 0;
+    showSlide(currentSlide);
+    updateCounter();
+}
+
+function showSlide(index) {
+    slides.forEach((slide, i) => {
+        slide.classList.toggle('active', i === index);
+    });
+}
+
+function updateCounter() {
+    if (counter) {
+        counter.textContent = `${currentSlide + 1} / ${totalSlides}`;
+    }
+}
+
+// Keyboard navigation
+document.addEventListener('keydown', (e) => {
+    if (!lightbox.classList.contains('show')) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') changeSlide(-1);
+    if (e.key === 'ArrowRight') changeSlide(1);
+});
+
+// Touch/swipe support for lightbox
+let touchStartX = 0;
+let touchEndX = 0;
+
+lightbox.addEventListener('touchstart', (e) => {
+    touchStartX = e.changedTouches[0].screenX;
+});
+
+lightbox.addEventListener('touchend', (e) => {
+    touchEndX = e.changedTouches[0].screenX;
+    const diff = touchStartX - touchEndX;
+    if (Math.abs(diff) > 50) {
+        if (diff > 0) changeSlide(1);
+        else changeSlide(-1);
+    }
+});
+
 // ===== Console greeting =====
 console.log('%c BodorColor 🎨 ', 'background: #C9A84C; color: white; font-size: 1.5rem; font-weight: bold; padding: 12px 20px; border-radius: 8px;');
 console.log('%c Professzionális festés, gipszkartonozás és lakásfelújítás.', 'font-size: 1rem; color: #64748b;');
